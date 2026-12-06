@@ -7,13 +7,17 @@ import os
 
 ENTRY = "I've sat here since 8 p.m. while five slices got picked, praised, devoured \u2014 and I got 'save it for later,' which is pizza for 'never'."
 
+# The competition gate caps the line at 140 characters.
+ENTRY_MAX_CHARS = 140
+
 
 def main():
     # Self-check the competition gate before writing: UTF-8 text,
     # 1-140 characters, not only whitespace, a single line.
-    assert 1 <= len(ENTRY) <= 140, "entry must be 1-140 characters"
+    assert 1 <= len(ENTRY) <= ENTRY_MAX_CHARS, "entry must be 1-140 characters"
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert "\n" not in ENTRY, "entry must be a single line"
+    assert ENTRY.endswith("."), "entry must end with a full stop"
     # The line must be spoken by the last slice nobody took.
     assert "five slices" in ENTRY, "entry must name the taken slices"
     assert "save it for later" in ENTRY, "entry must name the excuse"
